@@ -9,7 +9,7 @@ let result = input
             |> List.countBy id
             |> List.sortBy (fun (_, occurrences) -> occurrences)
             |> List.take 3
-            |> List.map (fun (id, _) -> id)
+            |> List.map fst
             |> List.reduce (*)
 
 printfn "Result: %A" result
