@@ -7,7 +7,7 @@ let input = File.ReadAllLines "Day1Part1.txt" |> Seq.toList
 let result = input
             |> List.map int
             |> List.countBy id
-            |> List.sortByDescending (fun (_, occurrences) -> occurrences)
+            |> List.sortByDescending snd
             |> List.take 3
             |> List.map fst
             |> List.reduce (*)
