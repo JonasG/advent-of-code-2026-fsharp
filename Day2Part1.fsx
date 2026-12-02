@@ -1,14 +1,13 @@
 open System.IO
 
 let input = File.ReadAllLines "Day2.txt" |> Array.head 
+let instructions = input.ToCharArray() |> Array.map string
 
 let waypoints = ["r"; "o"; "y"; "g"; "b"; "v"]
 
-let instructions = input.ToCharArray() |> Array.map string
+let indexOf i = List.findIndex (fun x -> x = i) waypoints
 
-let mapIndex i = List.findIndex (fun x -> x = i) waypoints
-
-let mapAllIndexes = instructions |> Array.map mapIndex
+let mapAllIndexes = instructions |> Array.map indexOf
 
 let pairwise = Array.pairwise mapAllIndexes
 
@@ -20,10 +19,8 @@ let distanceTravelled = fun acc (prev, cur) ->
 
 let initial =
   let firstChar = instructions[0]
-  if firstChar = "r" then 6 else List.findIndex (fun y -> y = firstChar) waypoints
+  if firstChar = waypoints[0] then waypoints.Length else indexOf firstChar
 
 let res = (initial, pairwise) ||> Array.fold distanceTravelled
 
-printfn "%A" mapAllIndexes
-printfn "%A" pairwise
 printfn "%A" res
